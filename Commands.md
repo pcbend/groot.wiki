@@ -11,6 +11,22 @@ same command path if the exec is added manually:
 canvas->AddExec("groot_interact", "GRootInteract()");
 ```
 
+## Prompt Help
+
+The `groot` prompt catches these help commands before passing input to ROOT:
+
+| Prompt command | Action |
+| --- | --- |
+| `?` | Print a short command overview. |
+| `help` | Print the same short overview. |
+| `help commands` | Print a compact key and mouse command summary. |
+| `help markers` | Print marker usage notes. |
+| `help fitting` | Print 1D fit workflow notes. |
+| `help projections` | Print projection workflow notes. |
+| `help roi` | Print current ROI status and API entry points. |
+| `help journal` | Print semantic GUI history controls. |
+| `help root` | Print how to attach `GRootInteract()` in a normal ROOT session. |
+
 ## Mouse Commands
 
 | Input | Context | Action | Notes |
@@ -85,12 +101,29 @@ alone.
 | Up arrow | 1D projection from `GH2D` | Draw the next projection remembered by the parent `GH2D` | Projection-history navigation. |
 | Down arrow | 1D projection from `GH2D` | Draw the previous projection remembered by the parent `GH2D` | Projection-history navigation. |
 
+## ROI Status
+
+`GROI` currently exists as an object/API feature, not as a key-bound
+interactive mode. The current 1D keyboard workflow is fit-centered:
+
+- `g` and `f` create fits from marker ranges.
+- `r` toggles residual display for fit inspection.
+- ROI creation/removal is available through `GROI`, `GROI::CreateFromMarkers()`,
+  and `GROI::RemoveAll()`.
+
+## GUI History
+
+Interactive prompt input is already stored by ROOT in `.gint_history`. In
+addition, `groot` records semantic GUI actions to `.gui_history` by default.
+The file uses JSON Lines and is meant to describe meaningful analysis operations
+rather than raw mouse pixels. See [[GUI History]] for the full format, controls,
+and inspector commands.
+
 ## Currently Unbound or Stubbed
 
 | Command | Status |
 | --- | --- |
-| `?` shortcut help | Listed in older README text, but no current key binding was found in `GCommands.cxx`. |
+| Canvas `?` key | Not currently bound in `GCommands.cxx`; use prompt `?` or `help`. |
 | `R` remove ROIs | Listed in older README text, but no current key binding was found in `GCommands.cxx`. |
-| ROI creation key | `GROI` exists, but no current key binding was found in `GCommands.cxx`. |
+| ROI creation key | Intentionally not bound in the current interaction mode. Use the `GROI` API directly for now. |
 | Graph commands | `GRootInteractGraph*` functions currently return without doing meaningful work. |
-
