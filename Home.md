@@ -8,6 +8,7 @@ Welcome to the groot wiki!
 
 - [[Building groot]]
 - [[Getting Started]]
+- [[Commands]]
 - [[Histogram Interaction]]
 - [[Markers]]
 - [[Fitting Peaks]]
